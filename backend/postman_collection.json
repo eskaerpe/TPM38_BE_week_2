@@ -1,0 +1,429 @@
+{
+	"info": {
+		"_postman_id": "a7f3c9e1-8b2d-4c1a-9f4e-3b1d2c0e5a8f",
+		"name": "Plant Collection REST API - Mini Project 2",
+		"description": "Postman collection untuk pengujian positif dan negatif seluruh endpoint CRUD REST API Koleksi Tanaman Hias (Express.js + MySQL + Prisma ORM).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000/api",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "GET /api/health (Positive - 200 OK)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/health",
+							"host": ["{{baseUrl}}"],
+							"path": ["health"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Categories",
+			"item": [
+				{
+					"name": "GET All Categories (Positive - 200 OK)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories"]
+						}
+					}
+				},
+				{
+					"name": "GET Category By ID (Positive - 200 OK)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "1"]
+						}
+					}
+				},
+				{
+					"name": "GET Category By Invalid ID (Negative - 400 Bad Request)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories/abc",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "abc"]
+						}
+					}
+				},
+				{
+					"name": "GET Category Not Found (Negative - 404 Not Found)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories/99999",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "99999"]
+						}
+					}
+				},
+				{
+					"name": "POST Create Category (Positive - 201 Created)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Bonsai\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories"]
+						}
+					}
+				},
+				{
+					"name": "POST Create Category Duplicate (Negative - 409 Conflict)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Indoor\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories"]
+						}
+					}
+				},
+				{
+					"name": "POST Create Category Invalid Body (Negative - 400 Bad Request)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"A\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/categories",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories"]
+						}
+					}
+				},
+				{
+					"name": "PUT Update Category (Positive - 200 OK)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Bonsai Mini\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/categories/5",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "5"]
+						}
+					}
+				},
+				{
+					"name": "PATCH Update Category (Positive - 200 OK)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Bonsai Koleksi\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/categories/5",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "5"]
+						}
+					}
+				},
+				{
+					"name": "DELETE Category Still Has Plants (Negative - 409 Conflict)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "1"]
+						}
+					}
+				},
+				{
+					"name": "DELETE Empty Category (Positive - 204 No Content)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/categories/5",
+							"host": ["{{baseUrl}}"],
+							"path": ["categories", "5"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Plants",
+			"item": [
+				{
+					"name": "GET All Plants (Positive - 200 OK)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/plants",
+							"host": ["{{baseUrl}}"],
+							"path": ["plants"]
+						}
+					}
+				},
+				{
+					"name": "GET Plants Filtered by Category & Search (Positive - 200 OK)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/plants?categoryId=1&search=Monstera",
+							"host": ["{{baseUrl}}"],
+							"path": ["plants"],
+							"query": [
+								{
+									"key": "categoryId",
+									"value": "1"
+								},
+								{
+									"key": "search",
+									"value": "Monstera"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "GET Plant By ID (Positive - 200 OK)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/plants/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["plants", "1"]
+						}
+					}
+				},
+				{
+					"name": "GET Plant Not Found (Negative - 404 Not Found)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/plants/99999",
+							"host": ["{{baseUrl}}"],
+							"path": ["plants", "99999"]
+						}
+					}
+				},
+				{
+					"name": "POST Create Plant (Positive - 201 Created)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Fiddle Leaf Fig\",\n  \"price\": 225000,\n  \"careDate\": \"2026-12-20\",\n  \"categoryId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/plants",
+							"host": ["{{baseUrl}}"],
+							"path": ["plants"]
+						}
+					}
+				},
+				{
+					"name": "POST Create Plant Validation Error (Negative - 400 Bad Request)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"A\",\n  \"price\": -500,\n  \"careDate\": \"invalid-date\",\n  \"categoryId\": \"abc\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/plants",
+							"host": ["{{baseUrl}}"],
+							"path": ["plants"]
+						}
+					}
+				},
+				{
+					"name": "POST Create Plant Unknown Category (Negative - 400 Bad Request)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Anthurium Clarinervium\",\n  \"price\": 175000,\n  \"careDate\": \"2026-12-21\",\n  \"categoryId\": 99999\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/plants",
+							"host": ["{{baseUrl}}"],
+							"path": ["plants"]
+						}
+					}
+				},
+				{
+					"name": "PUT Update Plant Full (Positive - 200 OK)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Fiddle Leaf Fig Jumbo\",\n  \"price\": 275000,\n  \"careDate\": \"2026-12-24\",\n  \"categoryId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/plants/25",
+							"host": ["{{baseUrl}}"],
+							"path": ["plants", "25"]
+						}
+					}
+				},
+				{
+					"name": "PATCH Update Plant Partial (Positive - 200 OK)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"price\": 290000\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/plants/25",
+							"host": ["{{baseUrl}}"],
+							"path": ["plants", "25"]
+						}
+					}
+				},
+				{
+					"name": "PATCH Update Plant Empty Body (Negative - 400 Bad Request)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/plants/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["plants", "1"]
+						}
+					}
+				},
+				{
+					"name": "DELETE Plant (Positive - 204 No Content)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/plants/25",
+							"host": ["{{baseUrl}}"],
+							"path": ["plants", "25"]
+						}
+					}
+				},
+				{
+					"name": "DELETE Plant Not Found (Negative - 404 Not Found)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/plants/99999",
+							"host": ["{{baseUrl}}"],
+							"path": ["plants", "99999"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
