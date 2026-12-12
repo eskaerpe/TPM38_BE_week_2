@@ -1,4 +1,4 @@
-import prisma from '../src/utils/prismaClient.js';
+import prisma from '../src/prisma.js';
 
 const CATEGORY_NAMES = ['Indoor', 'Outdoor', 'Sukulen', 'Herbal'];
 

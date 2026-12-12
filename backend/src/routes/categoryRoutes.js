@@ -1,20 +1,19 @@
 import { Router } from 'express';
 import {
-	getAllCategories,
-	getCategoryById,
+	getCategories,
+	getCategory,
 	createCategory,
 	updateCategory,
 	deleteCategory,
 } from '../controllers/categoryController.js';
-import { validateIdParam, validateCategoryBody } from '../middlewares/validator.js';
 
 const router = Router();
 
-router.get('/', getAllCategories);
-router.get('/:id', validateIdParam, getCategoryById);
-router.post('/', validateCategoryBody({ partial: false }), createCategory);
-router.put('/:id', validateIdParam, validateCategoryBody({ partial: false }), updateCategory);
-router.patch('/:id', validateIdParam, validateCategoryBody({ partial: true }), updateCategory);
-router.delete('/:id', validateIdParam, deleteCategory);
+router.get('/', getCategories);
+router.get('/:id', getCategory);
+router.post('/', createCategory);
+router.put('/:id', updateCategory);
+router.patch('/:id', updateCategory);
+router.delete('/:id', deleteCategory);
 
 export default router;
