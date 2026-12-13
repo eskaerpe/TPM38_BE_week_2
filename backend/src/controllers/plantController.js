@@ -66,7 +66,7 @@ function badRequest(res, message, errors) {
 	return res.status(400).json({ success: false, message, errors });
 }
 
-export async function getPlants(req, res, next) {
+export async function getPlants(req, res) {
 	const where = {};
 	const { categoryId, search } = req.query;
 
@@ -82,68 +82,56 @@ export async function getPlants(req, res, next) {
 		where.name = { contains: search.trim() };
 	}
 
-	try {
-		const plants = await prisma.plant.findMany({
-			where,
-			include: plantInclude,
-			orderBy: { id: 'desc' },
-		});
+	const plants = await prisma.plant.findMany({
+		where,
+		include: plantInclude,
+		orderBy: { id: 'desc' },
+	});
 
-		return res.json({
-			success: true,
-			message: 'Plants retrieved successfully',
-			data: plants,
-		});
-	} catch (error) {
-		return next(error);
-	}
+	return res.json({
+		success: true,
+		message: 'Plants retrieved successfully',
+		data: plants,
+	});
 }
 
-export async function getPlant(req, res, next) {
+export async function getPlant(req, res) {
 	const id = parseId(req.params.id);
 	if (!id) return badRequest(res, 'Parameter id must be a positive integer');
 
-	try {
-		const plant = await prisma.plant.findUnique({
-			where: { id },
-			include: plantInclude,
-		});
+	const plant = await prisma.plant.findUnique({
+		where: { id },
+		include: plantInclude,
+	});
 
-		if (!plant) {
-			return res.status(404).json({ success: false, message: 'Plant not found' });
-		}
-
-		return res.json({
-			success: true,
-			message: 'Plant retrieved successfully',
-			data: plant,
-		});
-	} catch (error) {
-		return next(error);
+	if (!plant) {
+		return res.status(404).json({ success: false, message: 'Plant not found' });
 	}
+
+	return res.json({
+		success: true,
+		message: 'Plant retrieved successfully',
+		data: plant,
+	});
 }
 
-export async function createPlant(req, res, next) {
+export async function createPlant(req, res) {
 	const { data, errors } = validatePlant(req.body ?? {}, false);
 	if (Object.keys(errors).length > 0) return badRequest(res, 'Validation failed', errors);
 
-	try {
-		const plant = await prisma.plant.create({
-			data,
-			include: plantInclude,
-		});
+	const plant = await prisma.plant.create({
+		data,
+		include: plantInclude,
+	});
 
-		return res.status(201).json({
-			success: true,
-			message: 'Plant created successfully',
-			data: plant,
-		});
-	} catch (error) {
-		return next(error);
-	}
+	return res.status(201).json({
+		success: true,
+		message: 'Plant created successfully',
+		data: plant,
+	});
 }
 
-export async function updatePlant(req, res, next) {
+export async function updatePlant(req, res) {
 	const id = parseId(req.params.id);
 	if (!id) return badRequest(res, 'Parameter id must be a positive integer');
 
@@ -151,31 +139,23 @@ export async function updatePlant(req, res, next) {
 	const { data, errors } = validatePlant(req.body ?? {}, partial);
 	if (Object.keys(errors).length > 0) return badRequest(res, 'Validation failed', errors);
 
-	try {
-		const plant = await prisma.plant.update({
-			where: { id },
-			data,
-			include: plantInclude,
-		});
+	const plant = await prisma.plant.update({
+		where: { id },
+		data,
+		include: plantInclude,
+	});
 
-		return res.json({
-			success: true,
-			message: 'Plant updated successfully',
-			data: plant,
-		});
-	} catch (error) {
-		return next(error);
-	}
+	return res.json({
+		success: true,
+		message: 'Plant updated successfully',
+		data: plant,
+	});
 }
 
-export async function deletePlant(req, res, next) {
+export async function deletePlant(req, res) {
 	const id = parseId(req.params.id);
 	if (!id) return badRequest(res, 'Parameter id must be a positive integer');
 
-	try {
-		await prisma.plant.delete({ where: { id } });
-		return res.status(204).send();
-	} catch (error) {
-		return next(error);
-	}
+	await prisma.plant.delete({ where: { id } });
+	return res.status(204).send();
 }

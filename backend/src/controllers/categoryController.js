@@ -26,97 +26,77 @@ function badRequest(res, message, errors) {
 	return res.status(400).json({ success: false, message, errors });
 }
 
-export async function getCategories(_req, res, next) {
-	try {
-		const categories = await prisma.category.findMany({
-			include: categoryInclude,
-			orderBy: { id: 'asc' },
-		});
+export async function getCategories(_req, res) {
+	const categories = await prisma.category.findMany({
+		include: categoryInclude,
+		orderBy: { id: 'asc' },
+	});
 
-		return res.json({
-			success: true,
-			message: 'Categories retrieved successfully',
-			data: categories,
-		});
-	} catch (error) {
-		return next(error);
-	}
+	return res.json({
+		success: true,
+		message: 'Categories retrieved successfully',
+		data: categories,
+	});
 }
 
-export async function getCategory(req, res, next) {
+export async function getCategory(req, res) {
 	const id = parseId(req.params.id);
 	if (!id) return badRequest(res, 'Parameter id must be a positive integer');
 
-	try {
-		const category = await prisma.category.findUnique({
-			where: { id },
-			include: categoryInclude,
-		});
+	const category = await prisma.category.findUnique({
+		where: { id },
+		include: categoryInclude,
+	});
 
-		if (!category) {
-			return res.status(404).json({ success: false, message: 'Category not found' });
-		}
-
-		return res.json({
-			success: true,
-			message: 'Category retrieved successfully',
-			data: category,
-		});
-	} catch (error) {
-		return next(error);
+	if (!category) {
+		return res.status(404).json({ success: false, message: 'Category not found' });
 	}
+
+	return res.json({
+		success: true,
+		message: 'Category retrieved successfully',
+		data: category,
+	});
 }
 
-export async function createCategory(req, res, next) {
+export async function createCategory(req, res) {
 	const nameError = validateName(req.body?.name);
 	if (nameError) return badRequest(res, 'Validation failed', { name: nameError });
 
-	try {
-		const category = await prisma.category.create({
-			data: { name: req.body.name.trim() },
-		});
+	const category = await prisma.category.create({
+		data: { name: req.body.name.trim() },
+	});
 
-		return res.status(201).json({
-			success: true,
-			message: 'Category created successfully',
-			data: category,
-		});
-	} catch (error) {
-		return next(error);
-	}
+	return res.status(201).json({
+		success: true,
+		message: 'Category created successfully',
+		data: category,
+	});
 }
 
-export async function updateCategory(req, res, next) {
+export async function updateCategory(req, res) {
 	const id = parseId(req.params.id);
 	if (!id) return badRequest(res, 'Parameter id must be a positive integer');
 
 	const nameError = validateName(req.body?.name);
 	if (nameError) return badRequest(res, 'Validation failed', { name: nameError });
 
-	try {
-		const category = await prisma.category.update({
-			where: { id },
-			data: { name: req.body.name.trim() },
-		});
+	const category = await prisma.category.update({
+		where: { id },
+		data: { name: req.body.name.trim() },
+	});
 
-		return res.json({
-			success: true,
-			message: 'Category updated successfully',
-			data: category,
-		});
-	} catch (error) {
-		return next(error);
-	}
+	return res.json({
+		success: true,
+		message: 'Category updated successfully',
+		data: category,
+	});
 }
 
-export async function deleteCategory(req, res, next) {
+export async function deleteCategory(req, res) {
 	const id = parseId(req.params.id);
 	if (!id) return badRequest(res, 'Parameter id must be a positive integer');
 
-	try {
-		await prisma.category.delete({ where: { id } });
-		return res.status(204).send();
-	} catch (error) {
-		return next(error);
-	}
+	await prisma.category.delete({ where: { id } });
+	return res.status(204).send();
 }

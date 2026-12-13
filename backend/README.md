@@ -110,6 +110,8 @@ Gagal validasi (`400 Bad Request`):
 
 ### Error Handling
 
+Controller tidak memakai `next` maupun `try...catch`. Express 5 otomatis meneruskan rejection dari `async` handler ke error middleware, sehingga controller cukup `return res.status(...).json(...)` untuk sukses maupun gagal validasi, dan error Prisma dilempar begitu saja.
+
 Global error handler di `app.js` menangani:
 
 | Kondisi | Status |
